@@ -24,6 +24,8 @@ CNN_classifier/
 ```
 
 ---
+## Kaggle Notebook(Training) : https://www.kaggle.com/code/mayankrajoriya2004/cat-vs-dog-image-classification  
+---
 
 ## ⚙️ Prerequisites
 
