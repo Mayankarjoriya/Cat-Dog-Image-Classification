@@ -17,6 +17,8 @@ CNN_classifier/
 ├── main.py             # FastAPI backend API exposing /predict
 ├── test.py             # Standalone Python script for quick CLI model testing
 ├── image_CNN.keras     # Trained TensorFlow/Keras CNN model
+├── Dockerfile          # Docker configuration for container deployment (port 7860)
+├── requirements.txt    # Pinned Python dependencies for Docker/pip
 ├── pyproject.toml      # Project configuration and dependencies
 ├── uv.lock             # Lockfile for reproducible dependencies
 ├── .gitignore          # Git ignore specifications
@@ -83,6 +85,23 @@ uv run streamlit run frontend.py
 *(Or if your `.venv` is activated: `streamlit run frontend.py`)*
 
 - Open `http://localhost:8501` in your browser.
+
+---
+
+## 🐳 Docker & Deployment
+
+### Run Locally with Docker
+```bash
+docker build -t cat-dog-classifier .
+docker run -p 7860:7860 cat-dog-classifier
+```
+- API URL: `http://localhost:7860`
+- Interactive API Docs (Swagger): `http://localhost:7860/docs`
+
+### Deploy to Hugging Face Spaces
+1. Create a new Space on [Hugging Face Spaces](https://huggingface.co/spaces) with **Docker** (Blank) as the SDK.
+2. Push this repository (including `Dockerfile`, `requirements.txt`, `main.py`, and `image_CNN.keras`) to your Space.
+3. Hugging Face will automatically build the container and serve the FastAPI app on port `7860`.
 
 ---
 
